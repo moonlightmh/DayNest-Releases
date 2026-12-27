@@ -46,7 +46,12 @@ jobs:
           cert=$("$bt/apksigner" verify --min-sdk-version 30 --print-certs "$apk" | awk '/certificate SHA-256 digest:/{print $NF}')
           test "$cert" = "$TRUSTED_CERT"
           "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
-          grep -F "package: name='app.daynest' " "$RUNNER_TEMP/badging.txt" | grep -F "versionName='${TAG#v}'"
+          # Historical releases retain their original Android identity.
+          case "$TAG" in
+            v0.1.3-preview|v0.1.4-preview|v0.1.5-preview) expected_package=app.daynest ;;
+            *) expected_package=app.peakminute ;;
+          esac
+          grep -F "package: name='$expected_package' " "$RUNNER_TEMP/badging.txt" | grep -F "versionName='${TAG#v}'"
           printf '已核验签名、包名、版本及文件哈希。 [下载 %s](https://github.com/%s/releases/download/%s/%s)\n' "$apk" "$GITHUB_REPOSITORY" "$TAG" "$apk" >> "$GITHUB_STEP_SUMMARY"
   release:
     permissions:
@@ -75,7 +80,7 @@ jobs:
           cert=$("$bt/apksigner" verify --min-sdk-version 30 --print-certs "$apk" | awk '/certificate SHA-256 digest:/{print $NF}')
           test "$cert" = "$TRUSTED_CERT"
           "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
-          grep -F "package: name='app.daynest' " "$RUNNER_TEMP/badging.txt" | grep -F "versionName='$version'"
+          grep -F "package: name='app.peakminute' " "$RUNNER_TEMP/badging.txt" | grep -F "versionName='$version'"
           echo "APK=$apk" >> "$GITHUB_ENV"
       - name: Publish GitHub Release
         env:
@@ -87,10 +92,8 @@ jobs:
           extra=()
           if [[ "$GITHUB_REF_NAME" == *-preview* ]]; then extra+=(--prerelease --latest=false); fi
           {
-            printf '在下方 **Assets** 下载 %s 安装。桌面名称为「拾光」。\n\n' "$APK"
-            if [[ "$TRUSTED_CERT" != 31d116b9be3358a9c67d46526d48e2b978528819128e75e30b12672e63682799 ]]; then
-              printf '**从 0.1.3 预览版迁移**\n\n签名已更换，无法直接覆盖安装。请先在旧版「我的 → 备份与恢复」导出全部记录到应用外，核实备份有效后再卸载旧版。安装新版后从备份恢复。备份含明文数据，请妥善保管。\n\n'
-            fi
+            printf '在下方 **Assets** 下载 %s 安装。桌面名称为「未晞」。\n\n' "$APK"
+            printf '**从拾光迁移到未晞**\n\n新旧应用可以共存，记录不会自动转移。请保留拾光，在「我的 → 备份与恢复」导出并核对明文 JSON，妥善保存。仅在未晞没有新记录时恢复，恢复会替换目标应用内记录。请核对记录并重新设置提醒权限、应用锁和桌面组件。\n\n'
             if [[ -f "../notes/$GITHUB_REF_NAME.md" ]]; then
               cat "../notes/$GITHUB_REF_NAME.md"
               echo
@@ -99,7 +102,7 @@ jobs:
           } > "$RUNNER_TEMP/notes.md"
           if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json id >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "拾光 DayNest $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "${extra[@]}"
+              --title "未晞 PeakMinute $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "${extra[@]}"
           fi
           gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             -p "$APK" -p "$APK.sha256" -D "$RUNNER_TEMP/download"
