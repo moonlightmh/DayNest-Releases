@@ -1,0 +1,65 @@
+name: Publish verified DayNest APK
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'moonlightmh/DayNest-Releases' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate release identity and APK signature
+        env:
+          TRUSTED_CERT: ${{ vars.DAYNEST_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})(-preview(\.[1-9][0-9]{0,3})?)?$ ]]
+          version="${GITHUB_REF_NAME#v}"
+          apk="DayNest-$version.apk"
+          cd packages
+          [[ -f "$apk" && ! -L "$apk" ]]
+          [[ -f "$apk.sha256" && ! -L "$apk.sha256" ]]
+          sha256sum "$apk" | cmp - "$apk.sha256"
+          bt=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -1)
+          [[ "$TRUSTED_CERT" =~ ^[a-f0-9]{64}$ ]]
+          cert=$("$bt/apksigner" verify --min-sdk-version 30 --print-certs "$apk" | awk '/certificate SHA-256 digest:/{print $NF}')
+          test "$cert" = "$TRUSTED_CERT"
+          "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='app.daynest' " "$RUNNER_TEMP/badging.txt" | grep -F "versionName='$version'"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRUSTED_CERT: ${{ vars.DAYNEST_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          cd packages
+          extra=()
+          if [[ "$GITHUB_REF_NAME" == *-preview* ]]; then extra+=(--prerelease --latest=false); fi
+          {
+            printf '在下方 **Assets** 下载 %s 安装。桌面名称为「拾光」。\n\n' "$APK"
+            if [[ "$TRUSTED_CERT" != 31d116b9be3358a9c67d46526d48e2b978528819128e75e30b12672e63682799 ]]; then
+              printf '**从 0.1.3 预览版迁移**\n\n签名已更换，无法直接覆盖安装。请先在旧版「我的 → 备份与恢复」导出全部记录到应用外，核实备份有效后再卸载旧版。安装新版后从备份恢复。备份含明文数据，请妥善保管。\n\n'
+            fi
+            printf 'APK SHA-256 \x60%s\x60\n' "$(sha256sum "$APK" | cut -d ' ' -f1)"
+          } > "$RUNNER_TEMP/notes.md"
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json id >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "拾光 DayNest $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "${extra[@]}"
+          fi
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            -p "$APK" -p "$APK.sha256" -D "$RUNNER_TEMP/download"
+          cmp "$APK" "$RUNNER_TEMP/download/$APK"
+          cmp "$APK.sha256" "$RUNNER_TEMP/download/$APK.sha256"
+          printf '[下载 %s](https://github.com/%s/releases/download/%s/%s)\n' "$APK" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$APK" >> "$GITHUB_STEP_SUMMARY"
