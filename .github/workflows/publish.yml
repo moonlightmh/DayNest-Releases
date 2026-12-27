@@ -3,15 +3,54 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      verify_tag:
+        description: "仅在 main 手动运行时使用，复查已发布的 APK，留空检查最近一次发布"
+        type: string
+        required: false
 
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  verify-live:
+    if: github.repository == 'moonlightmh/DayNest-Releases' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Download and verify a published APK without changing the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.verify_tag }}
+          TRUSTED_CERT: ${{ vars.DAYNEST_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TAG" ]]; then
+            TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" --jq '[.[]|select(.draft==false)][0].tag_name')
+          fi
+          [[ "$TAG" =~ ^v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}(-preview(\.[1-9][0-9]{0,3})?)?$ ]]
+          apk="DayNest-${TAG#v}.apk"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p "$apk"
+          if [[ "$TAG" == v0.1.3-preview ]]; then
+            TRUSTED_CERT=31d116b9be3358a9c67d46526d48e2b978528819128e75e30b12672e63682799
+            printf '4c6a11aaefd2c621b95daee708c6e41b9e9d17a9e692228d2665e505611f5954  %s\n' "$apk" > "$apk.sha256"
+          else
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p "$apk.sha256"
+          fi
+          sha256sum "$apk" | cmp - "$apk.sha256"
+          [[ "$TRUSTED_CERT" =~ ^[a-f0-9]{64}$ ]]
+          bt=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -type d -name '[0-9]*' | sort -V | tail -1)
+          cert=$("$bt/apksigner" verify --min-sdk-version 30 --print-certs "$apk" | awk '/certificate SHA-256 digest:/{print $NF}')
+          test "$cert" = "$TRUSTED_CERT"
+          "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='app.daynest' " "$RUNNER_TEMP/badging.txt" | grep -F "versionName='${TAG#v}'"
+          printf '已核验签名、包名、版本及文件哈希。 [下载 %s](https://github.com/%s/releases/download/%s/%s)\n' "$apk" "$GITHUB_REPOSITORY" "$TAG" "$apk" >> "$GITHUB_STEP_SUMMARY"
   release:
+    permissions:
+      contents: write
     if: github.repository == 'moonlightmh/DayNest-Releases' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
