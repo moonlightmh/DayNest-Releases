@@ -5,8 +5,8 @@
 | 手机端 | 手表端 | 使用范围 |
 | --- | --- | --- |
 | 未晞 v0.2.1-preview · Android 11 及以上 | 无 | 公开预览版，可独立使用，不能配对 |
-| 无需手机 | [Garmin v0.1.0-preview](garmin.md) · FR255 普通版 | 独立侧载，未验证真机，不支持与公开手机端同步 |
-| 未晞 Android 开发版 | Garmin 开发版 · Forerunner 255 普通版 | 双端模拟器联调，未开放下载 |
+| 无需手机 | [Garmin v0.1.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.1.0-preview) · FR255 普通版 | 独立侧载，未验证真机，不支持与公开手机端同步 |
+| 未晞 v0.3.0-preview · Android 11 及以上 | [Garmin v0.2.0-preview](garmin.md) · FR255 普通版 | 可独立使用，开放同步测试，真机待验证 |
 | 拾光 v0.1.x | 无 | 旧包名，需手动迁移记录 |
 
 手机端和手表端独立编号。将来请按本表列出的组合安装，不要按两个版本号是否相同判断兼容性。国行 FR255 与 REDMI K80（HyperOS 4）的首次连接、断线补传和后台同步尚待实机验证。255S、Music 版和其他机型暂无验证结果。
@@ -15,6 +15,7 @@
 
 | 版本 | 包名 | 说明 |
 | --- | --- | --- |
+| [未晞 v0.3.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.0-preview) | `app.peakminute` | [律动训练和 Garmin 同步](../notes/v0.3.0-preview.md) |
 | [未晞 v0.2.1-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.2.1-preview) | `app.peakminute` | [饮水记录与统计](../notes/v0.2.1-preview.md) |
 | [未晞 v0.2.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.2.0-preview) | `app.peakminute` | [品牌升级与迁移](../notes/v0.2.0-preview.md) |
 | [拾光 v0.1.5-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.1.5-preview) | `app.daynest` | [更新说明](../notes/v0.1.5-preview.md) |
