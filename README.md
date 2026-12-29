@@ -15,9 +15,9 @@
 | 平台 | 版本与要求 | 安装与使用 |
 | --- | --- | --- |
 | Android 手机 | [v0.3.2](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.2) · Android 11 及以上 | [下载 APK](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.2/PeakMinute-0.3.2.apk) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.2/PeakMinute-0.3.2.apk.sha256) · [安装指南](docs/android.md) |
-| Garmin 手表 | [v0.2.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.0-preview) · Forerunner 255 普通版，无线同步预览，未验证真机 | [下载 PRG](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.2.0-preview/PeakMinute-Garmin-0.2.0-preview-fr255.prg) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.2.0-preview/PeakMinute-Garmin-0.2.0-preview-fr255.prg.sha256) · [安装指南](docs/garmin.md) |
+| Garmin 手表 | [v0.2.0](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.0) · Forerunner 255 普通版，正式版 | [下载 PRG](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.2.0/PeakMinute-Garmin-0.2.0-fr255.prg) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.2.0/PeakMinute-Garmin-0.2.0-fr255.prg.sha256) · [安装指南](docs/garmin.md) · [更新说明](notes/garmin-v0.2.0.md) |
 
-**两端均可独立使用。** 在 Garmin Connect 中配对后，从手机「打卡 → Garmin 255」确认开启同步，即可测试习惯进度、手表打卡回传和两分钟律动引导。[配对指南](docs/pairing.md) · 国行 FR255 与 HyperOS 的无线连接和后台同步仍待真机验证。[查看版本兼容表](docs/compatibility.md)
+**两端均可独立使用。** 在 Garmin Connect 中配对后，从手机「打卡 → Garmin 255」确认开启同步，即可同步习惯进度、手表打卡回传和两分钟律动引导。[配对指南](docs/pairing.md) · 国行 FR255 与 HyperOS 的无线连接和后台同步仍待真机验证。[查看版本兼容表](docs/compatibility.md)
 
 ## 律动训练
 
