@@ -79,8 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           cd packages
-          extra=()
-          if [[ "$GITHUB_REF_NAME" == *-preview* ]]; then extra+=(--prerelease --latest=false); fi
+          # Android 预览版保留版本名中的 preview，同时作为首页最新下载。
           {
             printf '在下方 **Assets** 下载 %s 安装。桌面名称为「未晞」。\n\n' "$APK"
             printf '**从拾光迁移到未晞**\n\n新旧应用可以共存，记录不会自动转移。请保留拾光，在「我的 → 备份与恢复」导出并核对明文 JSON，妥善保存。仅在未晞没有新记录时恢复，恢复会替换目标应用内记录。请核对记录并重新设置提醒权限、应用锁和桌面组件。\n\n'
@@ -92,7 +91,7 @@ jobs:
           } > "$RUNNER_TEMP/notes.md"
           if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json id >/dev/null 2>&1; then
             gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag \
-              --title "未晞 PeakMinute $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "${extra[@]}"
+              --title "未晞 PeakMinute $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --latest
           fi
           gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             -p "$APK" -p "$APK.sha256" -D "$RUNNER_TEMP/download"
