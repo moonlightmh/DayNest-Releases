@@ -12,7 +12,7 @@
 
 ### 找不到 Garmin 入口，是否要重新安装？
 
-请确认手机已升级至 v0.3.0-preview，并安装 Garmin Connect。旧版 v0.2.1-preview 没有此入口。保留现有记录，按[兼容表](compatibility.md)和[配对指南](pairing.md)检查两端版本。
+请确认手机已升级至 v0.3.0-preview 或 v0.3.1，并安装 Garmin Connect。旧版 v0.2.1-preview 没有此入口。保留现有记录，按[兼容表](compatibility.md)和[配对指南](pairing.md)检查两端版本。
 
 ### 手表能自动识别喝水吗？
 

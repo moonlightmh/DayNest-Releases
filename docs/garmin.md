@@ -2,7 +2,7 @@
 
 [返回下载首页](../README.md) · [兼容表](compatibility.md) · [配对步骤](pairing.md)
 
-**[FR255 侧载预览版](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.0-preview)** 使用开发者签名。配套手机端为 Android v0.3.0-preview。独立使用时记录保存在表端，每月复用相同日号的存储空间。 首款适配目标为 Forerunner 255 普通版（`fr255`）。目前已在模拟器验证部分操作，国行真机仍待验证。255S、Music 版及其他型号暂未列入兼容范围。
+**[FR255 侧载预览版](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.0-preview)** 使用开发者签名。配套手机端为 Android v0.3.0-preview 或 v0.3.1。独立使用时记录保存在表端，每月复用相同日号的存储空间。 首款适配目标为 Forerunner 255 普通版（`fr255`）。目前已在模拟器验证部分操作，国行真机仍待验证。255S、Music 版及其他型号暂未列入兼容范围。
 
 ## 如何安装
 

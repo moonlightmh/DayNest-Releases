@@ -2,11 +2,11 @@
 
 [返回下载首页](../README.md) · [兼容表](compatibility.md)
 
-未晞支持 Android 11 及以上版本。当前公开版为 [v0.3.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.0-preview)，桌面名称为「未晞」，包名为 `app.peakminute`。可在「打卡」中按需开启 [Garmin 同步](pairing.md)。不开启也可以独立使用。
+未晞支持 Android 11 及以上版本。当前公开版为 [v0.3.1](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.1)，桌面名称为「未晞」，包名为 `app.peakminute`。可在「打卡」中按需开启 [Garmin 同步](pairing.md)。不开启也可以独立使用。
 
 ## 首次安装
 
-1. 在[对应版本的附件区](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.0-preview)选择 `PeakMinute-0.3.0-preview.apk`。同名的 `.sha256` 文件用于校验。
+1. 在[对应版本的附件区](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.1)选择 `PeakMinute-0.3.1.apk`。同名的 `.sha256` 文件用于校验。
 2. 从浏览器或文件管理器打开 APK。如系统要求，仅给本次使用的安装来源开启权限，安装完成后可关闭。若提示签名冲突，请停止安装，先保留已有应用和数据。
 3. 打开未晞，按需配置通知、闹钟和桌面组件。可新建一条短期提醒，确认手机能收到通知。
 
@@ -15,7 +15,7 @@
 把 APK 和对应的校验文件放在同一目录。在 Mac 终端进入该目录后运行
 
 ```sh
-shasum -a 256 -c PeakMinute-0.3.0-preview.apk.sha256
+shasum -a 256 -c PeakMinute-0.3.1.apk.sha256
 ```
 
 看到文件名和 `OK` 表示文件内容与校验值一致。校验失败时请停止安装并从对应版本重新下载。校验和不能代替应用签名。

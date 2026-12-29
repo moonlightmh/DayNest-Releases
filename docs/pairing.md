@@ -2,7 +2,7 @@
 
 [返回下载首页](../README.md) · [安装准备](garmin.md) · [常见问题](faq.md)
 
-**适用范围**　Android v0.3.0-preview 搭配 FR255 普通版 garmin-v0.2.0-preview。国行 FR255 和 HyperOS 的无线流程尚待实测。
+**适用范围**　Android v0.3.0-preview 或 v0.3.1 搭配 FR255 普通版 garmin-v0.2.0-preview。国行 FR255 和 HyperOS 的无线流程尚待实测。
 
 ## 首次连接
 
