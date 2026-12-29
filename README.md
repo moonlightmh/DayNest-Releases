@@ -15,7 +15,7 @@
 | 平台 | 版本与要求 | 安装与使用 |
 | --- | --- | --- |
 | Android 手机 | [v0.2.1-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.2.1-preview) · Android 11 及以上 | [下载 APK](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.2.1-preview/PeakMinute-0.2.1-preview.apk) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.2.1-preview/PeakMinute-0.2.1-preview.apk.sha256) · [安装指南](docs/android.md) |
-| Garmin 手表 | **开发预览中** · 首款适配目标为 Forerunner 255 普通版 | 暂未开放下载 · [安装准备](docs/garmin.md) · [配对指南](docs/pairing.md) |
+| Garmin 手表 | [v0.1.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.1.0-preview) · Forerunner 255 普通版，独立侧载测试，未验证真机 | [下载 PRG](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.1.0-preview/PeakMinute-Garmin-0.1.0-preview-fr255.prg) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.1.0-preview/PeakMinute-Garmin-0.1.0-preview-fr255.prg.sha256) · [安装指南](docs/garmin.md) |
 
 **当前公开的 Android 预览版不含手表连接功能。** 佳明端正在验证饮水打卡、习惯同步和阅读计时。国行 FR255 与 HyperOS 的无线连接和后台同步仍待真机验证。[查看版本兼容表](docs/compatibility.md)
 

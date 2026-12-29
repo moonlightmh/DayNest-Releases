@@ -12,7 +12,7 @@
 
 ### 找不到 Garmin 入口，是否要重新安装？
 
-不用。v0.2.1-preview 没有此入口，手表端也尚未公开。请等[兼容表](compatibility.md)列出可下载的配套版本后，再按[安装准备](garmin.md)和[配对指南](pairing.md)操作。
+不用。v0.2.1-preview 没有此入口，目前[手表预览版](garmin.md)仅支持独立使用。请等[兼容表](compatibility.md)列出可下载的配套版本后，再按[安装准备](garmin.md)和[配对指南](pairing.md)操作。
 
 ### 手表能自动识别喝水吗？
 

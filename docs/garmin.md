@@ -2,18 +2,18 @@
 
 [返回下载首页](../README.md) · [兼容表](compatibility.md) · [配对步骤](pairing.md)
 
-**开发预览中，尚无公开手表安装包。** 首款适配目标为 Forerunner 255 普通版（`fr255`）。目前已在模拟器验证部分操作，国行真机仍待验证。255S、Music 版及其他型号暂未列入兼容范围。
+**[独立侧载预览版](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.1.0-preview)** 使用开发者签名。Android v0.2.1-preview 无法配对。记录仅保存在表端，每月复用相同日号的存储空间。 首款适配目标为 Forerunner 255 普通版（`fr255`）。目前已在模拟器验证部分操作，国行真机仍待验证。255S、Music 版及其他型号暂未列入兼容范围。
 
-## 开放测试后如何安装
+## 如何安装
 
-以下说明适用于未来明确提供 PRG 测试包的版本。安装前以对应版本说明为准。
+安装前以对应版本说明为准。
 
 1. 核对手表完整型号、固件要求和[兼容的 Android 版本](compatibility.md)。只有标签以 `garmin-v` 开头且附件注明 `fr255` 的版本才适用。
 2. 下载同一版本的 `.prg` 和 `.prg.sha256`。在 Mac 上进入下载目录，执行 `shasum -a 256 -c 文件名.prg.sha256`，将文件名换成实际名称。失败时请勿安装。
 3. 用支持数据传输的 USB 线将手表连接电脑。只有在电脑可以访问该手表的文件目录时，才将 PRG 复制到 `GARMIN/APPS`。不要覆盖其他应用或删除已有文件。若目录不可见，请先检查数据线与设备的文件传输支持。
-4. 等待复制完成，安全断开设备，从手表应用列表打开未晞。需要手机同步时继续阅读[配对指南](pairing.md)。
+4. 等待复制完成，安全断开设备，从手表应用列表打开未晞。本版仅供独立使用。
 
-侧载步骤参考 [Garmin Connect IQ 官方说明](https://developer.garmin.com/connect-iq/connect-iq-basics/your-first-app/)。是否开放侧载或提供商店版本，以发布说明为准。
+侧载步骤参考 [Garmin Connect IQ 官方说明](https://developer.garmin.com/connect-iq/connect-iq-basics/your-first-app/)。尚未上架 Connect IQ 商店。
 
 ## 开发预览中的操作
 
