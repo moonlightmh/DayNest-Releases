@@ -1,0 +1,78 @@
+name: Verify or publish Garmin FR255
+on:
+  workflow_dispatch:
+    inputs:
+      draft_id:
+        description: 'Garmin Release draft ID'
+        required: true
+        type: string
+      tag:
+        description: 'Existing Garmin tag, e.g. garmin-v0.1.0-preview'
+        required: true
+        type: string
+      mode:
+        description: 'Verify by default. Publishing requires separate approval.'
+        required: true
+        type: choice
+        default: verify
+        options: [verify, publish]
+
+permissions:
+  contents: write
+concurrency:
+  group: garmin-release
+  cancel-in-progress: false
+jobs:
+  garmin:
+    if: github.repository == 'moonlightmh/PeakMinute-Releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check draft and approved artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ inputs.draft_id }}
+          TAG: ${{ inputs.tag }}
+          MODE: ${{ inputs.mode }}
+          APPROVED: ${{ vars.GARMIN_APPROVED_DIGEST }}
+        run: |
+          set -euo pipefail
+          [[ "$ID" =~ ^[1-9][0-9]{0,15}$ ]] || exit 1
+          n='(0|[1-9][0-9]{0,3})'
+          [[ "$TAG" =~ ^garmin-v$n\.$n\.$n(-preview(\.[1-9][0-9]{0,3})?)?$ ]] || exit 1
+          [[ "$MODE" == verify || "$MODE" == publish ]] || exit 1
+          cd "$(mktemp -d)"
+          repo="repos/$GITHUB_REPOSITORY"
+          endpoint="$repo/releases/$ID"
+          file="PeakMinute-Garmin-${TAG#garmin-v}-fr255.prg"
+          preview=false
+          if [[ "$TAG" == *-preview* ]]; then preview=true; fi
+          inspect() {
+            gh api "$repo/git/ref/tags/$TAG" | jq -e --arg tag "$TAG" \
+              'select(.ref=="refs/tags/"+$tag) | .object.sha | select(test("^[0-9a-f]{40}$"))' > ref
+            gh api "$endpoint" > data
+            jq -e --arg tag "$TAG" --arg id "$ID" --arg f "$file" --argjson draft "$1" '
+              (.id|tostring)==$id and .draft==$draft and .tag_name==$tag and
+              (.name|length)>0 and (.body|contains("FR255") and contains("Android")) and
+              ([.assets[].name]|sort)==([$f,($f+".sha256")]|sort) and
+              all(.assets[]; .state=="uploaded" and .size>0 and .size<=16777216 and
+                (.label==null or .label=="") and (.id|tostring|test("^[1-9][0-9]*$")))' data >/dev/null
+            jq -cS '{id,tag_name,name,body,target_commitish,assets:([.assets[]|{id,name,size,updated_at}]|sort_by(.id))}' data > manifest
+            for asset in "$file" "$file.sha256"; do
+              aid=$(jq -r --arg f "$asset" '.assets[]|select(.name==$f)|.id' data)
+              gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$aid" > "$asset"
+              test "$(wc -c < "$asset")" -eq "$(jq --arg f "$asset" '.assets[]|select(.name==$f)|.size' data)"
+            done
+            sha256sum "$file" | cmp - "$file.sha256"
+            digest=$(cat ref manifest "$file.sha256" | sha256sum | cut -d' ' -f1)
+          }
+          inspect true
+          printf 'FR255 %s · draft %s\n\nApproval digest: %s\n' "$TAG" "$ID" "$digest" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$MODE" == verify ]]; then exit 0; fi
+          [[ "$digest" == "$APPROVED" ]] || exit 1
+          inspect true
+          [[ "$digest" == "$APPROVED" ]] || exit 1
+          gh api -X PATCH "$endpoint" -F draft=false -F prerelease="$preview" -f make_latest=false \
+            | jq -e --argjson preview "$preview" '.draft==false and .prerelease==$preview'
+          inspect false
+          [[ "$digest" == "$APPROVED" ]] || exit 1

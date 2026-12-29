@@ -1,0 +1,23 @@
+# 版本兼容表
+
+[返回下载首页](../README.md) · [安装与迁移](android.md) · [手表配对](pairing.md)
+
+| 手机端 | 手表端 | 使用范围 |
+| --- | --- | --- |
+| 未晞 v0.2.1-preview · Android 11 及以上 | 无 | 公开预览版，可独立使用，不能配对 |
+| 未晞 Android 开发版 | Garmin 开发版 · Forerunner 255 普通版 | 双端模拟器联调，未开放下载 |
+| 拾光 v0.1.x | 无 | 旧包名，需手动迁移记录 |
+
+手机端和手表端独立编号。将来请按本表列出的组合安装，不要按两个版本号是否相同判断兼容性。国行 FR255 与 REDMI K80（HyperOS 4）的首次连接、断线补传和后台同步尚待实机验证。255S、Music 版和其他机型暂无验证结果。
+
+## 历史版本
+
+| 版本 | 包名 | 说明 |
+| --- | --- | --- |
+| [未晞 v0.2.1-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.2.1-preview) | `app.peakminute` | [饮水记录与统计](../notes/v0.2.1-preview.md) |
+| [未晞 v0.2.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.2.0-preview) | `app.peakminute` | [品牌升级与迁移](../notes/v0.2.0-preview.md) |
+| [拾光 v0.1.5-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.1.5-preview) | `app.daynest` | [更新说明](../notes/v0.1.5-preview.md) |
+| [拾光 v0.1.4-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.1.4-preview) | `app.daynest` | [更新说明](../notes/v0.1.4-preview.md) |
+| [拾光 v0.1.3-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.1.3-preview) | `app.daynest` | 历史 APK，未附独立校验文件 |
+
+旧版仅供查阅或迁移。请勿通过卸载、清除数据或降级来解决安装冲突。
