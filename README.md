@@ -6,7 +6,7 @@
 
 日程安排　·　清单管理　·　习惯打卡　·　专注计时
 
-**[下载 Android 正式版](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.3/PeakMinute-0.3.3.apk)**　｜　[使用帮助](docs/faq.md)　｜　[全部版本](https://github.com/moonlightmh/PeakMinute-Releases/releases)
+**[下载 Android 正式版](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.4/PeakMinute-0.3.4.apk)**　｜　[使用帮助](docs/faq.md)　｜　[全部版本](https://github.com/moonlightmh/PeakMinute-Releases/releases)
 
 </div>
 
@@ -14,7 +14,7 @@
 
 | 平台 | 版本与要求 | 安装与使用 |
 | --- | --- | --- |
-| Android 手机 | [v0.3.3](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.3) · Android 11 及以上 | [下载 APK](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.3/PeakMinute-0.3.3.apk) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.3/PeakMinute-0.3.3.apk.sha256) · [安装指南](docs/android.md) |
+| Android 手机 | [v0.3.4](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.4) · Android 11 及以上 | [下载 APK](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.4/PeakMinute-0.3.4.apk) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/v0.3.4/PeakMinute-0.3.4.apk.sha256) · [安装指南](docs/android.md) |
 | Garmin 手表 | [v0.2.1](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.1) · Forerunner 255 普通版，正式版 | [下载 PRG](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.2.1/PeakMinute-Garmin-0.2.1-fr255.prg) · [SHA-256](https://github.com/moonlightmh/PeakMinute-Releases/releases/download/garmin-v0.2.1/PeakMinute-Garmin-0.2.1-fr255.prg.sha256) · [安装指南](docs/garmin.md) · [更新说明](notes/garmin-v0.2.1.md) |
 
 **两端均可独立使用。** 在 Garmin Connect 中配对后，从手机「打卡 → Garmin 255」确认开启同步，即可同步习惯进度、手表打卡回传和两分钟律动引导。[配对指南](docs/pairing.md) · 国行 FR255 与 HyperOS 的无线连接和后台同步仍待真机验证。[查看版本兼容表](docs/compatibility.md)
@@ -39,4 +39,4 @@ FR255 长按 UP 可独立训练。同步引导仅适用于五段模式。
 
 未晞与拾光可以共存，数据不会自动转移。**恢复备份会替换目标应用中的记录。** 请保留拾光和原始备份，先阅读[迁移步骤](docs/android.md#从拾光迁移)，再在空白的未晞中恢复。
 
-[本版更新说明](notes/v0.3.3.md) · [拾光历史版本](docs/compatibility.md#历史版本) · [常见问题](docs/faq.md)
+[本版更新说明](notes/v0.3.4.md) · [拾光历史版本](docs/compatibility.md#历史版本) · [常见问题](docs/faq.md)
