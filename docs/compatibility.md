@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | 未晞 v0.2.1-preview · Android 11 及以上 | 无 | 公开预览版，可独立使用，不能配对 |
 | 无需手机 | [Garmin v0.1.0-preview](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.1.0-preview) · FR255 普通版 | 独立侧载，未验证真机，不支持与公开手机端同步 |
+| 未晞 v0.3.10 · Android 11 及以上 | [Garmin v0.2.7](garmin.md) · FR255 普通版 | 两端可独立使用。同步五段律动请同时更新，支持准备倒计时和放松收尾，声音由手机播放 |
 | 未晞 v0.3.9 · Android 11 及以上 | [Garmin v0.2.6](garmin.md) · FR255 普通版 | 可独立使用。同步引导请同时更新两端，支持动态倒计时、持续校准、暂停恢复和进度回执 |
 | 未晞 v0.3.8 · Android 11 及以上 | [Garmin v0.2.5](garmin.md) · FR255 普通版 | 可独立使用，十二秒绝对时刻同步、逐包校准锚点、应用内直接下载更新、训练保亮 |
 | 未晞 v0.3.7 · Android 11 及以上 | [Garmin v0.2.4](garmin.md) · FR255 普通版 | 可独立使用，绝对时刻约定同步起步、应用内直接下载更新、训练保亮 |
@@ -23,6 +24,8 @@
 
 | 版本 | 包名 | 说明 |
 | --- | --- | --- |
+| [未晞 v0.3.10](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.10) | `app.peakminute` | [晨息 V4.1 与独立动作提示音](../notes/v0.3.10.md) |
+| [Garmin v0.2.7](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.7) | FR255 普通版 | [准备倒计时和放松收尾](../notes/garmin-v0.2.7.md) |
 | [未晞 v0.3.9](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.9) | `app.peakminute` | [律动同步校准与暂停恢复](../notes/v0.3.9.md) |
 | [Garmin v0.2.6](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/garmin-v0.2.6) | FR255 普通版 | [律动进度回执与重新跟随](../notes/garmin-v0.2.6.md) |
 | [未晞 v0.3.8](https://github.com/moonlightmh/PeakMinute-Releases/releases/tag/v0.3.8) | `app.peakminute` | [十二秒同步倒计时与逐包校准](../notes/v0.3.8.md) |
