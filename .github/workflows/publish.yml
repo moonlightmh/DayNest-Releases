@@ -59,6 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})\.(0|[1-9][0-9]{0,3})(-preview(\.[1-9][0-9]{0,3})?)?$ ]]
+          test -s "notes/$GITHUB_REF_NAME.md"
           version="${GITHUB_REF_NAME#v}"
           apk="PeakMinute-$version.apk"
           cd packages
@@ -97,4 +98,9 @@ jobs:
             -p "$APK" -p "$APK.sha256" -D "$RUNNER_TEMP/download"
           cmp "$APK" "$RUNNER_TEMP/download/$APK"
           cmp "$APK.sha256" "$RUNNER_TEMP/download/$APK.sha256"
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" |
+            jq -e --arg tag "$GITHUB_REF_NAME" --arg apk "$APK" --rawfile notes "$RUNNER_TEMP/notes.md" '
+              .draft==false and .prerelease==false and .name==("未晞 PeakMinute "+$tag) and
+              ((.body|gsub("\r";"")|rtrimstr("\n"))==($notes|rtrimstr("\n"))) and
+              ([.assets[].name]|sort)==([$apk,($apk+".sha256")]|sort)' >/dev/null
           printf '[下载 %s](https://github.com/%s/releases/download/%s/%s)\n' "$APK" "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" "$APK" >> "$GITHUB_STEP_SUMMARY"
